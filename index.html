@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bandaru Hemanth – CSE Student at LPU. Portfolio showcasing skills in Python, C++, Data Analysis, and Web Development." />
+  <title>Bandaru Hemanth – CSE Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Premium Smooth Scrolling Library -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== LOADER / WELCOME SEQUENCE ===== -->
+  <div class="loader-doors" id="loaderDoors">
+    <div class="door door-top" id="doorTop"></div>
+    <div class="door door-bottom" id="doorBottom"></div>
+    
+    <div class="loader-content" id="loaderContent">
+      <div class="loader-stage-1" id="loaderStage1">
+        <div class="loader-text" id="loaderText">0%</div>
+        <div class="loader-line-container">
+          <div class="loader-line"></div>
+        </div>
+        <div class="loader-sub">INITIALIZING WORKSPACE...</div>
+      </div>
+      <div class="loader-stage-2" id="loaderStage2">
+        <div class="welcome-text-3d">WELCOME</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <canvas id="trailCanvas" class="trail-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+  <!-- ===== NAV: NEW LAYOUT ===== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-left">
+      <a href="#" class="nav-logo-text">BH</a>
+      <a href="mailto:bandaruhemanth920@gmail.com" class="nav-email">bandaruhemanth920@gmail.com</a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#projects" class="nav-link">PROJECTS</a>
+      <a href="#training" class="nav-link">CERTIFICATIONS</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </div>
+
+    <!-- Atom Button floating right -->
+    <button class="atom-btn" id="atomBtn">
+      <i class="fas fa-atom"></i>
+    </button>
+  </nav>
+
+  <!-- Atom tooltip -->
+  <div class="atom-tip" id="atomTip">Don't scroll 13k pixels, ask Atom!</div>
+
+  <!-- Atom chat panel -->
+  <div class="atom-panel" id="atomPanel">
+    <div class="atom-panel-head">
+      <span>✦ Ask Me Anything</span>
+      <button class="atom-x" id="atomClose">✕</button>
+    </div>
+    <div class="atom-panel-body">
+      <p>Hi! I'm Hemanth's AI assistant. Ask me about his skills, projects, or experience!</p>
+      <div class="atom-chips">
+        <button onclick="askAtom('projects')">Projects?</button>
+        <button onclick="askAtom('skills')">Skills?</button>
+        <button onclick="askAtom('contact')">Contact?</button>
+      </div>
+    </div>
+    <div class="atom-input-row">
+      <input type="text" id="atomQ" placeholder="Type your message…" />
+      <button id="atomSend"><i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="atom-ans" id="atomAns"></div>
+  </div>
+
+  <!-- ===== HERO SECTION (NEW LAYOUT) ===== -->
+  <section class="hero" id="hero">
+    <!-- Sub-nav or Top-nav specific to this new style, replacing parts of the previous one if needed. Let's adapt mainNav via CSS -->
+    
+    <!-- Left Sidebar Socials -->
+    <div class="hero-social-sidebar">
+      <a href="https://github.com/Hemanth0555" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/bandaru-hemanth" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:bandaruhemanth920@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <div class="hero-container">
+      
+      <!-- Left Text -->
+      <div class="hero-left">
+        <h3 class="hero-greet">Hello! I'm</h3>
+        <h1 class="hero-name">BANDARU<br>HEMANTH</h1>
+      </div>
+
+      <!-- Center Portrait -->
+      <div class="hero-center">
+        <!-- The background glow -->
+        <div class="hero-glow"></div>
+        <img src="hero_img.jpg" alt="Hemanth" class="hero-avatar">
+      </div>
+
+      <!-- Right Text -->
+      <div class="hero-right">
+        <h3 class="hero-role-prefix">A CSE Student at LPU</h3>
+        <div class="hero-role-stack">
+          <div class="role-bg">PROGRAMMER</div>
+          <div class="role-fg">DEVELOPER</div>
+        </div>
+        
+        <div class="hero-actions">
+          <a href="Hemanth CV.pdf" download="Hemanth_CV.pdf" class="btn-primary">Download CV <i class="fas fa-download"></i></a>
+          <a href="Hemanth CV.pdf" target="_blank" rel="noopener" class="btn-secondary">View CV <i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Right Resume (from reference) -->
+    <a href="Hemanth CV.pdf" target="_blank" rel="noopener" class="hero-resume-dock">RESUME <i class="fas fa-file-lines"></i></a>
+  </section>
+
+  <!-- ===== MARQUEE TICKER ===== -->
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>PYTHON</span><i>•</i>
+      <span>DATA ANALYSIS</span><i>•</i>
+      <span>C / C++</span><i>•</i>
+      <span>WEB DEVELOPMENT</span><i>•</i>
+      <span>MACHINE LEARNING</span><i>•</i>
+      <span>SQL</span><i>•</i>
+      <span>POWER BI</span><i>•</i>
+      <span>PROBLEM SOLVING</span><i>•</i>
+      <span>PYTHON</span><i>•</i>
+      <span>DATA ANALYSIS</span><i>•</i>
+      <span>C / C++</span><i>•</i>
+      <span>WEB DEVELOPMENT</span><i>•</i>
+      <span>MACHINE LEARNING</span><i>•</i>
+      <span>SQL</span><i>•</i>
+      <span>POWER BI</span><i>•</i>
+      <span>PROBLEM SOLVING</span><i>•</i>
+    </div>
+  </div>
+
+  <!-- ===== TAGLINE / ABOUT STATEMENT ===== -->
+  <section class="tagline-sec" id="about">
+    <p class="tagline">I blend creativity with technical expertise to build data-driven solutions that drive real-world impact.</p>
+  </section>
+
+  <!-- ===== BENTO GRID ===== -->
+  <section class="bento-sec">
+    <div class="bento">
+
+      <!-- Hi card (contact form) -->
+      <div class="bc bc-contact glass">
+        <h3 class="bc-name">Hi, I'm Hemanth</h3>
+        <p class="bc-sub">Ready to build something impactful together? Drop your name and message — let's collaborate!</p>
+        <input type="text" id="bName"  class="bc-input" placeholder="Your name…" />
+        <div class="bc-row">
+          <input type="text" id="bMsg" class="bc-input" placeholder="Type your message…" />
+          <button class="bc-send" onclick="sendMsg()"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <p class="bc-sent" id="bcSent"></p>
+      </div>
+
+      <!-- Tech Stack card -->
+      <div class="bc bc-tech glass">
+        <p class="bc-label">TECH STACK</p>
+        <div class="tech-grid">
+          <div class="ti" title="Python"><i class="fab fa-python" style="color:#3776ab"></i><span>Python</span></div>
+          <div class="ti" title="C++"><i class="fas fa-code" style="color:#00599c"></i><span>C/C++</span></div>
+          <div class="ti" title="Java"><i class="fab fa-java" style="color:#f89820"></i><span>Java</span></div>
+          <div class="ti" title="GitHub"><i class="fab fa-github"></i><span>GitHub</span></div>
+          <div class="ti" title="VS Code"><i class="fas fa-laptop-code" style="color:#007acc"></i><span>VS Code</span></div>
+          <div class="ti" title="MySQL"><i class="fas fa-database" style="color:#4479a1"></i><span>MySQL</span></div>
+          <div class="ti" title="Power BI"><i class="fas fa-chart-pie" style="color:#f2c811"></i><span>Power BI</span></div>
+          <div class="ti" title="Excel"><i class="fas fa-table" style="color:#217346"></i><span>Excel</span></div>
+        </div>
+      </div>
+
+      <!-- Music card -->
+      <div class="bc bc-music glass">
+        <div class="music-row">
+          <div class="music-art"><i class="fas fa-compact-disc"></i></div>
+          <div class="music-meta">
+            <p class="music-title">Motivation Mode</p>
+            <p class="music-sub">On Repeat 🎵</p>
+          </div>
+          <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-play" id="mIcon"></i></button>
+        </div>
+        <div class="music-bar"><div class="music-prog" id="mProg"></div></div>
+      </div>
+
+      <!-- Visual / About card -->
+      <div class="bc bc-visual glass">
+        <span class="bc-label">ABOUT ME</span>
+        <p class="bc-visual-text">CSE Engineer · Data Enthusiast · Problem Solver</p>
+      </div>
+
+      <!-- GitHub & LinkedIn -->
+      <a href="https://github.com/Hemanth0555" target="_blank" class="bc bc-social glass">
+        <i class="fab fa-github bc-social-icon"></i>
+        <span>GITHUB</span>
+        <i class="fas fa-arrow-up-right-from-square bc-ext"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/bandaru-hemanth" target="_blank" class="bc bc-social glass">
+        <i class="fab fa-linkedin bc-social-icon"></i>
+        <span>LINKEDIN</span>
+        <i class="fas fa-arrow-up-right-from-square bc-ext"></i>
+      </a>
+
+      <!-- About text card -->
+      <div class="bc bc-about glass">
+        <p class="bc-label">ABOUT</p>
+        <p class="bc-about-txt">B.Tech CSE student at <strong>Lovely Professional University</strong>, Phagwara. Passionate about building data-driven solutions and impactful web experiences.</p>
+        <p class="bc-loc"><i class="fas fa-map-marker-alt"></i> Phagwara, Punjab, India</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STATS MARQUEE ===== -->
+  <div class="stats-ticker">
+    <div class="stats-inner">
+      <span class="sn">3+</span><span class="sl">Projects Completed</span><i class="sd">•</i>
+      <span class="sn">3+</span><span class="sl">Certifications</span><i class="sd">•</i>
+      <span class="sn">100%</span><span class="sl">Matric Score</span><i class="sd">•</i>
+      <span class="sn">5+</span><span class="sl">Technologies</span><i class="sd">•</i>
+      <span class="sn">3+</span><span class="sl">Projects Completed</span><i class="sd">•</i>
+      <span class="sn">3+</span><span class="sl">Certifications</span><i class="sd">•</i>
+      <span class="sn">100%</span><span class="sl">Matric Score</span><i class="sd">•</i>
+      <span class="sn">5+</span><span class="sl">Technologies</span><i class="sd">•</i>
+    </div>
+  </div>
+
+  <!-- ===== SELECTED WORKS ===== -->
+  <section class="works-sec" id="projects">
+    <div class="works-hdr">
+      <h2 class="works-h"><span class="cy">SELECTED</span> WORKS</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="works-grid">
+
+      <article class="wcard" id="wc1" onclick="window.open('https://github.com/Hemanth0555/Dashboard-INT-217-','_blank')" style="cursor:pointer">
+        <div class="wcard-img wci1">
+          <span class="wyear">2025</span>
+          <div class="wcard-img-title">
+            <span class="wis">Sales</span>
+            <span class="wim">Data Dashboard</span>
+          </div>
+        </div>
+        <div class="wcard-body">
+          <p class="wcat">DATA ANALYSIS</p>
+          <h3 class="wtitle">Sales Data Analysis Dashboard</h3>
+          <p class="wdesc">Excel-based interactive dashboard analyzing 10,000+ customer support records using PivotTables and PivotCharts. Improved data accuracy by 30% and resolution efficiency by 15%.</p>
+          <div class="wtags"><span>Excel</span><span>PivotTables</span><span>CSV</span><span>KPI</span></div>
+          <a href="https://github.com/Hemanth0555/Dashboard-INT-217-" target="_blank" rel="noopener" class="wlink"><i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+
+      <article class="wcard" id="wc2" onclick="window.open('https://github.com/Hemanth0555/WorldBank-GDP-Analysis','_blank')" style="cursor:pointer">
+        <div class="wcard-img wci2">
+          <span class="wyear">2025</span>
+          <div class="wcard-img-title">
+            <span class="wis">World Bank</span>
+            <span class="wim">GDP Analysis</span>
+          </div>
+        </div>
+        <div class="wcard-body">
+          <p class="wcat">DATA SCIENCE</p>
+          <h3 class="wtitle">World Bank – GDP Analysis</h3>
+          <p class="wdesc">Built 15+ insightful visualizations including time-series trends and correlation heatmaps. Ranked top 10 economies by GDP and analyzed regional growth dynamics.</p>
+          <div class="wtags"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span></div>
+          <a href="https://github.com/Hemanth0555/WorldBank-GDP-Analysis" target="_blank" rel="noopener" class="wlink"><i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+
+      <article class="wcard" id="wc3" onclick="window.open('https://github.com/Hemanth0555/Animal-Welfare-Platform-and-Online-Pet-Adoption','_blank')" style="cursor:pointer">
+        <div class="wcard-img wci3">
+          <span class="wyear">2023</span>
+          <div class="wcard-img-title">
+            <span class="wis">Animal Welfare</span>
+            <span class="wim">Pet Adoption</span>
+          </div>
+        </div>
+        <div class="wcard-body">
+          <p class="wcat">WEB DEVELOPMENT</p>
+          <h3 class="wtitle">Animal Welfare &amp; Online Pet Adoption</h3>
+          <p class="wdesc">Designed interactive dashboards to monitor pet availability and adoption rates. Implemented recommendation logic to suggest suitable pets, increasing user engagement.</p>
+          <div class="wtags"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Recommendation</span></div>
+          <a href="https://github.com/Hemanth0555/Animal-Welfare-Platform-and-Online-Pet-Adoption" target="_blank" rel="noopener" class="wlink"><i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== TRAINING & CERTS ===== -->
+  <section class="training-sec" id="training">
+    <div class="sec-hdr">
+      <h2 class="sec-h"><span class="cy">TRAINING &amp;</span> CERTIFICATIONS</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="tcards">
+      <div class="tcard glass">
+        <div class="tc-top"><span class="tc-date">AUG 2025</span><span class="tc-org">CSE Pathshala</span></div>
+        <h3 class="tc-t">C++ Programming in OOPs &amp; DSA</h3>
+        <ul><li>Applied OOP to build structured and reusable code</li><li>Utilized core Data Structures — arrays, linked lists, stacks, queues, trees</li><li>Solved industry-style coding problems with optimized algorithms</li></ul>
+        <div class="tc-tags"><span>C++</span><span>OOPs</span><span>DSA</span></div>
+      </div>
+      <div class="tcard glass">
+        <div class="tc-top"><span class="tc-date">AUG 2025</span><span class="tc-org">Infosys</span></div>
+        <h3 class="tc-t">ChatGPT-4 Prompt Engineering, Generative AI &amp; LLMs</h3>
+        <ul><li>Mastered advanced prompt engineering for GPT-4</li><li>Explored Generative AI and Large Language Model architectures</li></ul>
+        <div class="tc-tags"><span>AI</span><span>GPT-4</span><span>LLMs</span></div>
+      </div>
+      <div class="tcard glass">
+        <div class="tc-top"><span class="tc-date">JAN 2025</span><span class="tc-org">NPTEL</span></div>
+        <h3 class="tc-t">Cloud Computing</h3>
+        <ul><li>Studied cloud service models: IaaS, PaaS, SaaS</li><li>Learned cloud deployment and virtualization concepts</li></ul>
+        <div class="tc-tags"><span>Cloud</span><span>IaaS</span><span>PaaS</span></div>
+      </div>
+      <div class="tcard glass">
+        <div class="tc-top"><span class="tc-date">NOV 2024</span><span class="tc-org">Coursera – Univ. of Colorado</span></div>
+        <h3 class="tc-t">Computer Communications</h3>
+        <ul><li>Studied network protocols and OSI model</li><li>Covered modern communication systems and architecture</li></ul>
+        <div class="tc-tags"><span>Networking</span><span>Protocols</span><span>OSI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS + EDUCATION ===== -->
+  <section class="ae-sec" id="achievements">
+    <div class="ae-grid">
+
+      <div class="ae-col">
+        <h2 class="sec-h"><span class="cy">ACHIEVEMENTS</span></h2>
+        <div class="ae-list">
+          <div class="ae-item glass">
+            <div class="ae-icon"><i class="fas fa-trophy"></i></div>
+            <div><h3>Coding Wise Hackathon</h3><p>Completed successfully, showcasing problem-solving, teamwork, and rapid development skills.</p><span class="ae-tag">Hackathon</span></div>
+          </div>
+          <div class="ae-item glass">
+            <div class="ae-icon"><i class="fas fa-bullhorn"></i></div>
+            <div><h3>Social Media Head – Inventix</h3><p>Managed event promotions and increased student engagement through strategic content creation.</p><span class="ae-tag">Leadership</span></div>
+          </div>
+          <div class="ae-item glass">
+            <div class="ae-icon"><i class="fas fa-medal"></i></div>
+            <div><h3>100% in Matriculation</h3><p>Achieved a perfect score from Sri Chaitanya School, Kadapa — exceptional academic excellence.</p><span class="ae-tag">Academic 🏆</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ae-col">
+        <h2 class="sec-h"><span class="cy">EDUCATION</span></h2>
+        <div class="edu-list">
+          <div class="edu-item glass">
+            <div class="edu-yr">Aug 2023 – Present</div>
+            <h3 class="edu-deg">B.Tech – Computer Science &amp; Engineering</h3>
+            <p class="edu-uni">Lovely Professional University, Phagwara, Punjab</p>
+          </div>
+          <div class="edu-item glass">
+            <div class="edu-yr">Jul 2021 – 2023</div>
+            <h3 class="edu-deg">Intermediate (12th)</h3>
+            <p class="edu-uni">Narayana Junior College, Kadapa, Andhra Pradesh</p>
+            <span class="edu-g">73.2%</span>
+          </div>
+          <div class="edu-item glass">
+            <div class="edu-yr">Jun 2020 – Jun 2021</div>
+            <h3 class="edu-deg">Matriculation (10th)</h3>
+            <p class="edu-uni">Sri Chaitanya School, Kadapa, Andhra Pradesh</p>
+            <span class="edu-g edu-gold">100% 🏆</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ARSENAL ===== -->
+  <section class="skills-sec" id="skills">
+    <div class="sec-hdr">
+      <h2 class="sec-h"><span class="cy">SKILLS</span> ARSENAL</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-row">
+      <div class="sk glass">
+        <div class="sk-top sk-cyan"><span class="sk-l">P</span></div>
+        <h3>Python</h3>
+        <p>EDA, data cleaning, visualization with Pandas, NumPy, Matplotlib, Seaborn.</p>
+        <span class="sk-lvl">Advanced</span>
+      </div>
+      <div class="sk glass">
+        <div class="sk-top sk-blue"><span class="sk-l">C</span></div>
+        <h3>C / C++</h3>
+        <p>C and C++ programming with Object-Oriented concepts, basic data structures, and problem-solving fundamentals.</p>
+        <span class="sk-lvl">Intermediate</span>
+      </div>
+      <div class="sk glass">
+        <div class="sk-top sk-green"><span class="sk-l">D</span></div>
+        <h3>Data Analysis</h3>
+        <p>Excel PivotTables, Power BI dashboards, CSV data processing and KPI reporting.</p>
+        <span class="sk-lvl">Advanced</span>
+      </div>
+      <div class="sk glass">
+        <div class="sk-top sk-purple"><span class="sk-l">W</span></div>
+        <h3>Web Development</h3>
+        <p>HTML5, CSS3, JavaScript — building interactive and responsive web experiences.</p>
+        <span class="sk-lvl">Intermediate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="contact">
+    <div class="footer-scroll">
+      <p class="thanks">THANKS FOR</p>
+      <p class="pixels" id="pixCount">SCROLLING<br/><span id="px">0</span> PIXELS!</p>
+    </div>
+    <div class="footer-bar">
+      <div class="footer-contact-blocks">
+        <a href="mailto:bandaruhemanth920@gmail.com" class="fc-btn">
+          <i class="fas fa-envelope"></i>
+          <span>bandaruhemanth920@gmail.com</span>
+        </a>
+        <a href="tel:+917995608100" class="fc-btn">
+          <i class="fas fa-phone"></i>
+          <span>+91 7995608100</span>
+        </a>
+        <a href="https://www.linkedin.com/in/bandaru-hemanth" target="_blank" class="fc-btn">
+          <i class="fab fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/Hemanth0555" target="_blank" class="fc-btn">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+      <div class="footer-cr">© <span id="footerYear"></span> Bandaru Hemanth &nbsp;·&nbsp; Designed &amp; Developed with ❤️</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
